@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2691641295647828869}
   - component: {fileID: 637911825713315815}
   - component: {fileID: 1617956991375015525}
+  - component: {fileID: 2568914510925422365}
   m_Layer: 7
   m_Name: RocketLauncher
   m_TagString: Untagged
@@ -32,6 +33,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4490984814997050435}
+  - {fileID: 6819183417918341833}
+  - {fileID: 8944637322580422278}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &637911825713315815
@@ -50,9 +53,9 @@ MonoBehaviour:
   interactableLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  fireAudio: {fileID: 3826087475204509438}
   projectileSpawnPoint: {fileID: 4168529610440341779}
   muzzleVFX: {fileID: 450044020708499364, guid: 93a162fc463d2d842a8c25e141618684, type: 3}
-  fireAudio: {fileID: 3826087475204509438}
 --- !u!114 &1617956991375015525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113,6 +116,82 @@ MonoBehaviour:
   UseImpactDirection: 0
   ScaleImpactWithMass: 0
   ScaleImpactWithSpeed: 0
+--- !u!114 &2568914510925422365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904917228479875468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4bb611e38e238c4e958ad94efa5bceb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponGrip
+  rightHand: {fileID: 6819183417918341833}
+  leftHand: {fileID: 8944637322580422278}
+--- !u!1 &5659548860049372894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6819183417918341833}
+  m_Layer: 0
+  m_Name: Right Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6819183417918341833
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659548860049372894}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.08656683, y: -0.08656683, z: -0.7017878, w: 0.7017879}
+  m_LocalPosition: {x: 0.25, y: -0.318, z: 0.252}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2691641295647828869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8889560631847471800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8944637322580422278}
+  m_Layer: 0
+  m_Name: Left Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8944637322580422278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8889560631847471800}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.05820664, y: -0.05820664, z: 0.7047071, w: 0.704707}
+  m_LocalPosition: {x: 0.25, y: -0.292, z: 0.407}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2691641295647828869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &812965896994520676
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,6 +8,7 @@ public class Projectile : MonoBehaviour
     Rigidbody rb;
 
     int damage;
+    bool hasHit;
 
     void Awake()
     {
@@ -26,8 +27,19 @@ public class Projectile : MonoBehaviour
 
     void OnTriggerEnter(Collider other) 
     {
+        // It can touch two colliders in one physics step: it only hits once.
+        if (hasHit) return;
+        hasHit = true;
+
         PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-        playerHealth?.TakeDamage(damage);
+        Vector3 from = transform.position - rb.linearVelocity.normalized;
+        if (playerHealth) playerHealth.TakeDamage(damage, from);
+        else
+        {
+            // Vehicles can be shot to pieces.
+            Vehicle vehicle = other.GetComponentInParent<Vehicle>();
+            if (vehicle) vehicle.TakeDamage(damage, from);
+        }
 
         Instantiate(projectileHitVFX, transform.position, Quaternion.identity);
         Destroy(this.gameObject);

@@ -96,6 +96,7 @@ public class SoldierAI : MonoBehaviour
     NavMeshPath path;
     PlayerHealth player;
     CharacterController playerController;
+    PlayerVehicleController playerVehicles;
 
     State state = State.Idle;
     SoldierWeapon currentWeapon;
@@ -238,13 +239,28 @@ public class SoldierAI : MonoBehaviour
         Vector3 direction = target - from;
         if (Physics.Raycast(from, direction.normalized, out RaycastHit hit, direction.magnitude + 0.5f, shootMask, QueryTriggerInteraction.Ignore))
         {
-            return hit.collider.GetComponentInParent<PlayerHealth>() != null;
+            return hit.collider.GetComponentInParent<PlayerHealth>() != null || IsPlayersVehicle(hit.collider);
         }
         return true;
     }
 
+    // The vehicle the player is sitting in, which is what gets shot at while they are in it.
+    Vehicle PlayerVehicle()
+    {
+        if (!playerVehicles && player) playerVehicles = player.GetComponent<PlayerVehicleController>();
+        return playerVehicles && playerVehicles.IsSeated ? playerVehicles.CurrentVehicle : null;
+    }
+
+    bool IsPlayersVehicle(Collider other)
+    {
+        Vehicle vehicle = PlayerVehicle();
+        return vehicle && other.GetComponentInParent<Vehicle>() == vehicle;
+    }
+
     Vector3 PlayerAimPoint()
     {
+        Vehicle vehicle = PlayerVehicle();
+        if (vehicle) return vehicle.TargetPoint;
         if (playerController)
         {
             Bounds bounds = playerController.bounds;
@@ -391,6 +407,7 @@ public class SoldierAI : MonoBehaviour
         if (hit.collider.transform.IsChildOf(transform)) return false;
         if (hit.collider.GetComponentInParent<EnemyHealth>()) return false;
         if (hit.collider.GetComponentInParent<PlayerHealth>()) return false;
+        if (IsPlayersVehicle(hit.collider)) return false;
         return true;
     }
 
@@ -552,7 +569,8 @@ public class SoldierAI : MonoBehaviour
         }
 
         // A moving player is harder to hit.
-        float playerSpeed = playerController ? playerController.velocity.magnitude : 0f;
+        Vehicle playerVehicle = PlayerVehicle();
+        float playerSpeed = playerVehicle ? playerVehicle.Speed : playerController ? playerController.velocity.magnitude : 0f;
         float spread = currentWeapon.spread * (1f + playerSpeed * 0.15f);
 
         Vector3 origin = eyes.position;
@@ -567,7 +585,13 @@ public class SoldierAI : MonoBehaviour
         {
             end = hit.point;
             PlayerHealth hitPlayer = hit.collider.GetComponentInParent<PlayerHealth>();
-            if (hitPlayer) hitPlayer.TakeDamage(currentWeapon.damage);
+            if (hitPlayer) hitPlayer.TakeDamage(currentWeapon.damage, origin);
+            else
+            {
+                // Vehicles can be shot to pieces.
+                Vehicle hitVehicle = hit.collider.GetComponentInParent<Vehicle>();
+                if (hitVehicle) hitVehicle.TakeDamage(currentWeapon.damage, origin);
+            }
         }
 
         tracer.SetPosition(0, MuzzlePosition());

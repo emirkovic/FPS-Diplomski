@@ -14,6 +14,9 @@ public class GrenadeThrower : MonoBehaviour
     int grenadesLeft;
     float nextThrowTime;
 
+    // Raised the moment a grenade leaves the hand (the first-person arms play the throw).
+    public event System.Action Thrown;
+
     void Start()
     {
         playerHealth = GetComponentInParent<PlayerHealth>();
@@ -52,6 +55,7 @@ public class GrenadeThrower : MonoBehaviour
         grenadesLeft--;
         nextThrowTime = Time.time + throwCooldown;
         UpdateGrenadeUI();
+        Thrown?.Invoke();
     }
 
     void UpdateGrenadeUI()
